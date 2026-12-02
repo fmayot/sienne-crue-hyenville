@@ -296,9 +296,9 @@
       margin-bottom: 0;
     }
     .day-card {
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 8px;
       text-align: center;
       cursor: pointer;
       transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -306,23 +306,26 @@
     }
     .day-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.07); }
     .day-card.active { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.15); }
-    .day-card.GREEN  { border-top: 5px solid var(--green); }
-    .day-card.YELLOW { border-top: 5px solid #eab308; background: #fefce8; }
-    .day-card.ORANGE { border-top: 5px solid #ea580c; background: #fff7ed; }
-    .day-card.RED    { border-top: 5px solid #dc2626; background: #fef2f2; }
+    .day-card.GREEN  { border-top: 4px solid var(--green); }
+    .day-card.YELLOW { border-top: 4px solid #eab308; background: #fefce8; }
+    .day-card.ORANGE { border-top: 4px solid #ea580c; background: #fff7ed; }
+    .day-card.RED    { border-top: 4px solid #dc2626; background: #fef2f2; }
 
-    .day-name { font-size: 0.85rem; font-weight: 700; text-transform: capitalize; }
-    .day-sub  { font-size: 0.72rem; color: var(--muted); }
-    .day-icon { font-size: 1.5rem; margin: 6px 0 4px; }
-    .day-h    { font-size: 1.25rem; font-weight: 800; color: var(--text); }
-    .day-range{ font-size: 0.72rem; color: var(--muted); }
+    .day-main { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .day-info { min-width: 0; }
+    .day-metrics { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 4px; }
+    .day-name { font-size: 0.84rem; font-weight: 700; text-transform: capitalize; line-height: 1.2; }
+    .day-sub  { font-size: 0.72rem; font-weight: 600; color: var(--muted); margin-left: 3px; }
+    .day-icon { font-size: 1.3rem; line-height: 1.1; }
+    .day-h    { font-size: 1.15rem; font-weight: 800; color: var(--text); line-height: 1.15; white-space: nowrap; }
+    .day-range{ font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
     .day-badge {
       display: inline-block;
-      margin-top: 6px;
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
+      white-space: nowrap;
     }
     .badge-GREEN  { background: var(--green-bg); color: var(--green); }
     .badge-YELLOW { background: var(--yellow-bg); color: var(--yellow); }
@@ -330,9 +333,10 @@
     .badge-RED    { background: var(--red-bg); color: var(--red); }
 
     .day-extra {
-      margin-top: 6px;
+      margin-top: 2px;
       font-size: 0.72rem;
       color: var(--muted);
+      line-height: 1.25;
     }
 
     /* Selected Day Detail Panel */
@@ -476,9 +480,46 @@
         align-items: flex-start;
         gap: 2px;
       }
-      .days-grid { grid-template-columns: repeat(2, 1fr); }
-      .days-grid.tier2 { grid-template-columns: repeat(3, 1fr); }
-      .quick-facts { grid-template-columns: 1fr; }
+      .days-grid,
+      .days-grid.tier2 {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+      .day-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        text-align: left;
+        padding: 8px 11px;
+        border-top: 1.5px solid var(--border);
+      }
+      .day-card.GREEN  { border-top-color: var(--border); border-left: 5px solid var(--green); }
+      .day-card.YELLOW { border-top-color: var(--border); border-left: 5px solid #eab308; }
+      .day-card.ORANGE { border-top-color: var(--border); border-left: 5px solid #ea580c; }
+      .day-card.RED    { border-top-color: var(--border); border-left: 5px solid #dc2626; }
+      .day-card.active { border-top-color: var(--blue); }
+      .day-main {
+        flex-direction: row;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+        flex: 1;
+      }
+      .day-icon { font-size: 1.25rem; flex-shrink: 0; }
+      .day-metrics {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        margin-top: 0;
+        flex-shrink: 0;
+      }
+      .day-h-wrap { text-align: right; }
+      .day-h { font-size: 1.02rem; }
+      .day-range { font-size: 0.68rem; }
+      .day-badge { padding: 3px 7px; font-size: 0.7rem; }
+      .quick-facts { grid-template-columns: 1fr; gap: 8px; }
+      .fact-box { padding: 8px 11px; }
       .hero-title { font-size: 1.15rem; }
     }
   </style>
@@ -942,13 +983,20 @@
         }
 
         card.innerHTML = `
-          <div class="day-name">${d.weekday} ${d.dayMonth}</div>
-          <div class="day-sub">J+${fc.horizon_days}</div>
-          <div class="day-icon">${weatherIcon(fc.fcst_rain_day_mm)}</div>
-          <div class="day-h">${fc.pred_consensus_m.toFixed(2)} m</div>
-          <div class="day-range">${fc.pred_p10_m.toFixed(2)}–${fc.pred_p90_m.toFixed(2)} m</div>
-          <div class="day-badge badge-${code}">${m.icon} ${m.short}</div>
-          <div class="day-extra">${extraLine}</div>
+          <div class="day-main">
+            <div class="day-icon">${weatherIcon(fc.fcst_rain_day_mm)}</div>
+            <div class="day-info">
+              <div class="day-name">${d.weekday} ${d.dayMonth} <span class="day-sub">J+${fc.horizon_days}</span></div>
+              <div class="day-extra">${extraLine}</div>
+            </div>
+          </div>
+          <div class="day-metrics">
+            <div class="day-h-wrap">
+              <div class="day-h">${fc.pred_consensus_m.toFixed(2).replace(".", ",")} m</div>
+              <div class="day-range">${fc.pred_p10_m.toFixed(2).replace(".", ",")}–${fc.pred_p90_m.toFixed(2).replace(".", ",")}</div>
+            </div>
+            <div class="day-badge badge-${code}">${m.icon} ${m.short}</div>
+          </div>
         `;
         card.addEventListener("click", () => {
           allCardEls.forEach(el => el.classList.remove("active"));

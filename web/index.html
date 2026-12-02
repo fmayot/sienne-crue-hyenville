@@ -396,6 +396,71 @@
       background: linear-gradient(135deg, #f0f9ff, #ffffff);
       border: 1px solid #bae6fd;
     }
+    .push-card.compact {
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      flex-wrap: nowrap;
+      gap: 10px;
+    }
+    .push-compact-row {
+      display: none;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .push-card.compact .push-full { display: none !important; }
+    .push-card.compact .push-compact-row { display: flex; }
+    .push-compact-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .push-dot-on {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    /* Native iOS-style toggle switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 26px;
+      transition: background 0.2s ease;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 22px;
+      width: 22px;
+      left: 2px;
+      top: 2px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      transition: transform 0.2s ease;
+    }
+    .switch input:checked + .slider { background: #16a34a; }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+    .switch input:disabled + .slider { opacity: 0.55; cursor: not-allowed; }
     .push-btn {
       border: none;
       border-radius: 12px;
@@ -548,14 +613,27 @@
 
     <!-- Native Web Push Notifications Card (iPhone iOS 16.4+ PWA / Android / Desktop) -->
     <section class="card push-card" id="push-section">
-      <div style="flex:1; min-width:220px;">
+      <!-- Compact discreet bar shown once alerts are enabled -->
+      <div class="push-compact-row">
+        <div class="push-compact-label">
+          <span class="push-dot-on"></span>
+          <span>🔔 Alertes crue actives</span>
+        </div>
+        <label class="switch" aria-label="Activer ou désactiver les alertes crue">
+          <input type="checkbox" id="push-switch" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Full onboarding card shown before activation -->
+      <div class="push-full" style="flex:1; min-width:220px;">
         <div style="font-weight:800; font-size:0.98rem;">🔔 Recevoir les alertes crue sur cet appareil</div>
         <div class="push-status" id="push-status">Vérification de la compatibilité…</div>
       </div>
-      <div style="display:flex; gap:8px; align-items:center;">
+      <div class="push-full" style="display:flex; gap:8px; align-items:center;">
         <button class="push-btn" id="push-toggle-btn" disabled>Activer les alertes</button>
       </div>
-      <div class="ios-hint" id="ios-hint" style="display:none;">
+      <div class="ios-hint push-full" id="ios-hint" style="display:none;">
         <strong>📱 Mode d'emploi iPhone (1 seule fois) :</strong><br>
         1. Touchez le bouton <strong>Partager</strong> (carré avec flèche vers le haut) en bas de Safari, puis <strong>« Sur l'écran d'accueil »</strong>.<br>
         2. Ouvrez l'icône <strong>Crue Sienne</strong> qui vient d'apparaître sur votre écran d'accueil, puis appuyez sur <strong>« Activer les alertes »</strong>.
@@ -1056,7 +1134,9 @@
     }
 
     async function setupPushUI(swReg) {
+      const section = document.getElementById("push-section");
       const btn = document.getElementById("push-toggle-btn");
+      const swInput = document.getElementById("push-switch");
       const statusEl = document.getElementById("push-status");
       const iosHint = document.getElementById("ios-hint");
       const cfg = window.SIENNE_PUSH_CONFIG || {};
@@ -1096,19 +1176,22 @@
       async function refreshBtn() {
         const sub = await swReg.pushManager.getSubscription();
         btn.disabled = false;
+        swInput.disabled = false;
         if (sub) {
-          btn.textContent = "Désactiver les alertes";
-          btn.className = "push-btn secondary";
-          statusEl.innerHTML = "<strong style='color:#15803d'>✅ Alertes activées sur cet appareil.</strong> Vous serez prévenu automatiquement en cas de risque de crue.";
+          section.classList.add("compact");
+          swInput.checked = true;
         } else {
+          section.classList.remove("compact");
+          swInput.checked = false;
           btn.textContent = "🔔 Activer les alertes";
           btn.className = "push-btn";
           statusEl.textContent = "Alerte automatique sur votre écran en cas de vigilance (JAUNE / ORANGE / ROUGE).";
         }
       }
 
-      btn.onclick = async () => {
+      async function toggleSubscription() {
         btn.disabled = true;
+        swInput.disabled = true;
         try {
           const existing = await swReg.pushManager.getSubscription();
           if (existing) {
@@ -1123,6 +1206,7 @@
             if (perm !== "granted") {
               statusEl.textContent = "Permission refusée dans les réglages du téléphone/navigateur.";
               btn.disabled = false;
+              swInput.disabled = false;
               return;
             }
             const sub = await swReg.pushManager.subscribe({
@@ -1140,10 +1224,14 @@
             if (!res.ok) throw new Error("Erreur serveur (" + res.status + ")");
           }
         } catch (err) {
+          section.classList.remove("compact");
           statusEl.textContent = "Impossible d'activer pour le moment : " + err.message;
         }
         await refreshBtn();
-      };
+      }
+
+      btn.onclick = toggleSubscription;
+      swInput.onchange = toggleSubscription;
 
       await refreshBtn();
     }

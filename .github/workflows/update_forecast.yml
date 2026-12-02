@@ -7,6 +7,12 @@ on:
     # Exécution automatique toutes les 4 h (UTC: 05h, 09h, 13h, 17h, 21h -> 06h..22h heure de Paris)
     - cron: "0 5,9,13,17,21 * * *"
   workflow_dispatch: # Permet de lancer manuellement en 1 clic sur GitHub
+    inputs:
+      test_notification:
+        description: "Envoyer une notification de test même si la rivière est au VERT"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -38,11 +44,20 @@ jobs:
 
       - name: Calcul de la prévision 7 jours + notifications iPhone si alerte
         env:
+          PUSH_WORKER_URL: ${{ secrets.PUSH_WORKER_URL }}
+          PUSH_API_SECRET: ${{ secrets.PUSH_API_SECRET }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
-        run: python src/predict.py --notify
+        run: |
+          if [ "${{ inputs.test_notification }}" = "true" ]; then
+            python src/predict.py --force-notify
+          else
+            python src/predict.py --notify
+          fi
 
       - name: Sauvegarde de la prévision et de l'état d'alerte
         run: |

@@ -83,6 +83,23 @@ def exceedance_prob(y_pred: float, threshold: float, scale_params: dict, extra_s
     return float(student_t.sf(threshold, df=scale_params["df_t"], loc=y_pred, scale=sigma))
 
 
+def predict_ridge_safe(ridge_pipeline, X: pd.DataFrame) -> np.ndarray:
+    """
+    Version-independent NumPy inference for sklearn Pipeline(SimpleImputer -> StandardScaler -> Ridge),
+    avoiding cross-version sklearn SimpleImputer pickle attribute mismatches (e.g. _fill_dtype).
+    """
+    X_arr = X.to_numpy(dtype=float, copy=True)
+    medians = np.asarray(ridge_pipeline.named_steps["imp"].statistics_, dtype=float)
+    nan_mask = np.isnan(X_arr)
+    if np.any(nan_mask):
+        X_arr[nan_mask] = np.take(medians, np.where(nan_mask)[1])
+    scaler = ridge_pipeline.named_steps["scaler"]
+    scale = np.where(scaler.scale_ == 0.0, 1.0, scaler.scale_)
+    X_std = (X_arr - scaler.mean_) / scale
+    rg = ridge_pipeline.named_steps["ridge"]
+    return X_std @ rg.coef_ + float(rg.intercept_)
+
+
 def predict_ensemble_vectorized(h_art: dict, X: pd.DataFrame, h0_vals: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Run the 3-model ensemble + P10/P90 quantiles on a DataFrame X (1 or 51 rows)."""
     bundle = h_art["bundle"]
@@ -90,7 +107,7 @@ def predict_ensemble_vectorized(h_art: dict, X: pd.DataFrame, h0_vals: np.ndarra
     pred_a = np.clip(h0_vals + bundle["lgb_h"].predict(X), 0.15, 5.0)
     pred_q = np.expm1(np.clip(bundle["lgb_q"].predict(X), 0.0, 6.0))
     pred_b = np.clip(q_to_h(pred_q, bundle["rc"]), 0.15, 5.0)
-    pred_c = np.clip(h0_vals + bundle["ridge"].predict(X), 0.15, 5.0)
+    pred_c = np.clip(h0_vals + predict_ridge_safe(bundle["ridge"], X), 0.15, 5.0)
     pred = w[0] * pred_a + w[1] * pred_b + w[2] * pred_c
     p10 = np.clip(h0_vals + bundle["q10"].predict(X), 0.15, 5.0)
     p90 = np.clip(h0_vals + bundle["q90"].predict(X), 0.15, 5.0)
@@ -526,6 +543,55 @@ def send_notifications(report: dict, force: bool = False) -> None:
         lines.append(f"Tableau de bord : {dash_url}")
     body = "\n".join(lines)
 
+    # 1. Native Web Push (iPhone iOS 16.4+ PWA, Android, Desktop) via Cloudflare Worker + pywebpush
+    push_worker = os.environ.get("PUSH_WORKER_URL", "").strip().rstrip("/")
+    push_secret = os.environ.get("PUSH_API_SECRET", "").strip()
+    vapid_priv = os.environ.get("VAPID_PRIVATE_KEY", "").strip()
+    vapid_subj = os.environ.get("VAPID_SUBJECT", "mailto:fmayot@users.noreply.github.com").strip()
+    if push_worker and push_secret and vapid_priv:
+        try:
+            from pywebpush import WebPushException, webpush
+
+            auth_headers = {"Authorization": f"Bearer {push_secret}"}
+            r_subs = requests.get(f"{push_worker}/subscriptions", headers=auth_headers, timeout=15)
+            r_subs.raise_for_status()
+            items = r_subs.json().get("items", [])
+            payload_json = json.dumps(
+                {
+                    "title": title,
+                    "body": body,
+                    "url": dash_url or "./index.html",
+                    "tag": f"sienne-{max_code.lower()}",
+                },
+                ensure_ascii=False,
+            )
+            sent_ok, pruned = 0, 0
+            for item in items:
+                sub = item.get("subscription")
+                sub_id = item.get("id")
+                if not sub:
+                    continue
+                try:
+                    webpush(
+                        subscription_info=sub,
+                        data=payload_json,
+                        vapid_private_key=vapid_priv,
+                        vapid_claims={"sub": vapid_subj},
+                        ttl=14400,
+                    )
+                    sent_ok += 1
+                except WebPushException as exc:
+                    status = exc.response.status_code if exc.response is not None else None
+                    if status in (404, 410) and sub_id:
+                        requests.delete(f"{push_worker}/subscriptions/{sub_id}", headers=auth_headers, timeout=10)
+                        pruned += 1
+                    else:
+                        print(f"[WebPush] Error for {sub_id}: {exc}", file=sys.stderr)
+            print(f"[WebPush] Delivered to {sent_ok}/{len(items)} subscribed device(s) (pruned {pruned} expired)")
+        except Exception as exc:
+            print(f"[WebPush] Failed: {exc}", file=sys.stderr)
+
+    # 2. Optional fallback: ntfy.sh
     ntfy_topic = os.environ.get("NTFY_TOPIC", "").strip()
     if ntfy_topic:
         prio = {"GREEN": "default", "YELLOW": "default", "ORANGE": "high", "RED": "urgent"}[max_code]

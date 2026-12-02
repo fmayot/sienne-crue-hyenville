@@ -462,6 +462,20 @@
     }
 
     @media (max-width: 640px) {
+      header.topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .brand { width: 100%; }
+      .brand h1 { font-size: 1.3rem; line-height: 1.2; }
+      .brand .subtitle { font-size: 0.84rem; line-height: 1.35; margin-top: 3px; }
+      .refresh-pill { font-size: 0.74rem; padding: 4px 10px; }
+      .card-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
       .days-grid { grid-template-columns: repeat(2, 1fr); }
       .days-grid.tier2 { grid-template-columns: repeat(3, 1fr); }
       .quick-facts { grid-template-columns: 1fr; }
@@ -474,7 +488,7 @@
     <header class="topbar">
       <div class="brand">
         <h1>🌊 La Sienne — Hyenville</h1>
-        <div class="subtitle">Station de référence : Cérences (seuil inondation 3,00 m)</div>
+        <div class="subtitle">Station Cérences · Seuil inondation 3,00 m</div>
       </div>
       <div class="refresh-pill" id="updated-at">Chargement…</div>
     </header>

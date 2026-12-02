@@ -34,15 +34,18 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Installation Python 3.11
+        if: github.event_name != 'push'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
 
       - name: Installation des dépendances
+        if: github.event_name != 'push'
         run: pip install -r requirements.txt
 
       - name: Calcul de la prévision 7 jours + notifications iPhone si alerte
+        if: github.event_name != 'push'
         env:
           PUSH_WORKER_URL: ${{ secrets.PUSH_WORKER_URL }}
           PUSH_API_SECRET: ${{ secrets.PUSH_API_SECRET }}
@@ -60,6 +63,7 @@ jobs:
           fi
 
       - name: Sauvegarde de la prévision et de l'état d'alerte
+        if: github.event_name != 'push'
         run: |
           git config user.name "Sienne Flood Bot"
           git config user.email "bot@users.noreply.github.com"

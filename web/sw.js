@@ -1,6 +1,6 @@
 // Service Worker for Sienne Alerte Crue PWA
 // Handles offline caching + Native iOS (16.4+) / Android / Desktop Web Push notifications
-const CACHE_NAME = "sienne-crue-v3";
+const CACHE_NAME = "sienne-crue-v4";
 const STATIC_ASSETS = [
   "./",
   "./index.html",

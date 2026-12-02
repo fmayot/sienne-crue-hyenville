@@ -550,7 +550,14 @@ def send_notifications(report: dict, force: bool = False) -> None:
     vapid_subj = os.environ.get("VAPID_SUBJECT", "mailto:fmayot@users.noreply.github.com").strip()
     if push_worker and push_secret and vapid_priv:
         try:
+            from py_vapid import Vapid
             from pywebpush import WebPushException, webpush
+
+            vapid_key = (
+                Vapid.from_pem(vapid_priv.encode("utf-8"))
+                if "BEGIN" in vapid_priv
+                else vapid_priv
+            )
 
             auth_headers = {"Authorization": f"Bearer {push_secret}"}
             r_subs = requests.get(f"{push_worker}/subscriptions", headers=auth_headers, timeout=15)
@@ -575,7 +582,7 @@ def send_notifications(report: dict, force: bool = False) -> None:
                     webpush(
                         subscription_info=sub,
                         data=payload_json,
-                        vapid_private_key=vapid_priv,
+                        vapid_private_key=vapid_key,
                         vapid_claims={"sub": vapid_subj},
                         ttl=14400,
                     )

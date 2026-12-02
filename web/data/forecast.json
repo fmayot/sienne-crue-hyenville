@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 10:24:19",
+  "generated_at": "2026-12-02 10:30:53",
   "issue_date": "2026-12-02",
   "site": "La Sienne à Cérences (I711101001) -> Hyenville",
   "thresholds_m": {
@@ -118,7 +118,7 @@
       "fcst_rain_cum_mm": 3.9,
       "tide_coeff_est": 57.9,
       "granville_hw_m": 10.69,
-      "pressure_min_hpa": 1028.7,
+      "pressure_min_hpa": 1028.9,
       "wind_max_kmh": 24.5,
       "by_weather_model": {
         "meteofrance": {
@@ -127,7 +127,7 @@
           "p90_m": 0.687,
           "rain_day_mm": 3.1,
           "rain_cum_mm": 3.1,
-          "p_min_hpa": 1028.7,
+          "p_min_hpa": 1028.9,
           "wind_max_kmh": 24.5,
           "wind_dir_deg": 168.0
         },
@@ -137,7 +137,7 @@
           "p90_m": 0.753,
           "rain_day_mm": 6.6,
           "rain_cum_mm": 6.6,
-          "p_min_hpa": 1028.7,
+          "p_min_hpa": 1028.9,
           "wind_max_kmh": 21.9,
           "wind_dir_deg": 185.0
         },
@@ -147,7 +147,7 @@
           "p90_m": 0.688,
           "rain_day_mm": 2.1,
           "rain_cum_mm": 2.1,
-          "p_min_hpa": 1028.7,
+          "p_min_hpa": 1028.9,
           "wind_max_kmh": 23.9,
           "wind_dir_deg": 164.0
         }
@@ -190,7 +190,7 @@
       "tide_coeff_est": 60.2,
       "granville_hw_m": 10.82,
       "pressure_min_hpa": 1032.2,
-      "wind_max_kmh": 6.9,
+      "wind_max_kmh": 11.3,
       "by_weather_model": {
         "meteofrance": {
           "pred_m": 0.661,
@@ -199,8 +199,8 @@
           "rain_day_mm": 0.0,
           "rain_cum_mm": 3.1,
           "p_min_hpa": 1032.2,
-          "wind_max_kmh": 6.9,
-          "wind_dir_deg": 101.0
+          "wind_max_kmh": 11.3,
+          "wind_dir_deg": 85.0
         },
         "ecmwf": {
           "pred_m": 0.727,
@@ -225,11 +225,11 @@
       },
       "ecmwf_ensemble": {
         "n_members": 51,
-        "mean_m": 0.612,
+        "mean_m": 0.611,
         "p10_m": 0.578,
         "p50_m": 0.607,
         "p90_m": 0.643,
-        "max_m": 0.757,
+        "max_m": 0.756,
         "n_ge_2_5m": 0,
         "n_ge_2_8m": 0,
         "n_ge_3_0m": 0,
@@ -252,7 +252,7 @@
       "pred_consensus_m": 0.605,
       "pred_p10_m": 0.529,
       "pred_p90_m": 0.751,
-      "nwp_spread_m": 0.041,
+      "nwp_spread_m": 0.04,
       "prob_watch_2_5m": 0.0001,
       "prob_high_2_8m": 0.0,
       "prob_flood_3_0m": 0.0,
@@ -261,17 +261,17 @@
       "tide_coeff_est": 65.0,
       "granville_hw_m": 11.09,
       "pressure_min_hpa": 1030.8,
-      "wind_max_kmh": 11.1,
+      "wind_max_kmh": 18.1,
       "by_weather_model": {
         "meteofrance": {
-          "pred_m": 0.611,
-          "p10_m": 0.596,
-          "p90_m": 0.667,
+          "pred_m": 0.612,
+          "p10_m": 0.595,
+          "p90_m": 0.65,
           "rain_day_mm": 0.0,
           "rain_cum_mm": 3.1,
           "p_min_hpa": 1030.8,
-          "wind_max_kmh": 11.1,
-          "wind_dir_deg": 71.0
+          "wind_max_kmh": 18.1,
+          "wind_dir_deg": 72.0
         },
         "ecmwf": {
           "pred_m": 0.654,
@@ -298,8 +298,8 @@
         "n_members": 51,
         "mean_m": 0.552,
         "p10_m": 0.529,
-        "p50_m": 0.541,
-        "p90_m": 0.578,
+        "p50_m": 0.542,
+        "p90_m": 0.579,
         "max_m": 0.649,
         "n_ge_2_5m": 0,
         "n_ge_2_8m": 0,

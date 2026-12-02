@@ -71,13 +71,20 @@
     }
     .refresh-pill {
       font-size: 0.78rem;
-      color: var(--muted);
+      color: var(--blue);
+      font-weight: 600;
       background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px 11px;
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
       border-radius: 999px;
       white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
     }
+    .refresh-pill:active { opacity: 0.65; transform: scale(0.98); }
 
     /* Hero Status Banner */
     .hero {
@@ -596,7 +603,7 @@
         <h1>🌊 La Sienne — Hyenville</h1>
         <div class="subtitle">Station Cérences · Seuil inondation 3,00 m</div>
       </div>
-      <div class="refresh-pill" id="updated-at">Chargement…</div>
+      <button type="button" class="refresh-pill" id="updated-at" title="Toucher pour actualiser">↻ Chargement…</button>
     </header>
 
     <!-- Main plain-French status banner -->
@@ -983,7 +990,7 @@
       const rtH = cs.cerences_latest_rt && cs.cerences_latest_rt.H ? cs.cerences_latest_rt.H.value : cs.cerences_h_day_max_m;
       const rtTime = cs.cerences_latest_rt && cs.cerences_latest_rt.H ? cs.cerences_latest_rt.H.time_local : data.issue_date;
 
-      document.getElementById("updated-at").textContent = "Mis à jour : " + data.generated_at.slice(0, 16);
+      document.getElementById("updated-at").textContent = "↻ " + data.generated_at.slice(0, 16);
       document.getElementById("rt-time").textContent = "Relevé : " + rtTime;
       document.getElementById("current-h").innerHTML = `${rtH.toFixed(2)} <span>m</span>`;
 
@@ -1236,28 +1243,70 @@
       await refreshBtn();
     }
 
-    async function init() {
-      let swReg = null;
-      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-        try {
-          swReg = await navigator.serviceWorker.register("sw.js");
-          await navigator.serviceWorker.ready;
-        } catch (_) {}
-      }
-      setupPushUI(swReg);
+    async function loadFreshForecast() {
       try {
-        const res = await fetch("data/forecast.json?t=" + Date.now());
+        const res = await fetch("data/forecast.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         renderApp(data);
+        return true;
       } catch (_) {
         if (window.EMBEDDED_FORECAST) {
           renderApp(window.EMBEDDED_FORECAST);
-        } else {
-          document.getElementById("hero-title").textContent = "Impossible de charger les prévisions";
-          document.getElementById("hero-msg").textContent = "Lancez python3 src/predict.py pour générer les données.";
+          return true;
         }
+        document.getElementById("hero-title").textContent = "Impossible de charger les prévisions";
+        document.getElementById("hero-msg").textContent = "Lancez python3 src/predict.py pour générer les données.";
+        return false;
       }
+    }
+
+    async function init() {
+      let swReg = null;
+      let reloading = false;
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (!reloading) {
+            reloading = true;
+            window.location.reload();
+          }
+        });
+        try {
+          swReg = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
+          await navigator.serviceWorker.ready;
+          swReg.update().catch(() => {});
+        } catch (_) {}
+      }
+
+      // Clickable Refresh pill (forces SW check + fresh data reload on iPhone PWA)
+      const refreshBtn = document.getElementById("updated-at");
+      if (refreshBtn) {
+        refreshBtn.onclick = async () => {
+          refreshBtn.textContent = "↻ Actualisation…";
+          if (swReg) {
+            try { await swReg.update(); } catch (_) {}
+          }
+          if ("caches" in window) {
+            try {
+              const keys = await caches.keys();
+              await Promise.all(keys.map((k) => caches.delete(k)));
+            } catch (_) {}
+          }
+          await loadFreshForecast();
+          window.location.reload();
+        };
+      }
+
+      // Auto-refresh data & check for app updates whenever returning to the iPhone PWA
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          if (swReg) swReg.update().catch(() => {});
+          loadFreshForecast();
+        }
+      });
+
+      setupPushUI(swReg);
+      await loadFreshForecast();
     }
     init();
   </script>

@@ -74,7 +74,7 @@ jobs:
           fi
 
       - name: Préparation du site web (GitHub Pages)
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: web
 

@@ -1,6 +1,6 @@
 // Service Worker for Sienne Alerte Crue PWA
-// Handles offline caching + Native iOS (16.4+) / Android / Desktop Web Push notifications
-const CACHE_NAME = "sienne-crue-v6";
+// Network-first with cache:"no-store" so iPhone standalone PWAs ALWAYS get fresh UI & forecast data!
+const CACHE_NAME = "sienne-crue-v7";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -12,7 +12,17 @@ const STATIC_ASSETS = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        STATIC_ASSETS.map((url) =>
+          fetch(url, { cache: "no-store" })
+            .then((res) => (res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      )
+    )
+  );
   self.skipWaiting();
 });
 
@@ -26,20 +36,29 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  if (url.pathname.endsWith("forecast.json")) {
-    event.respondWith(
-      fetch(event.request)
-        .then((res) => {
+  if (url.origin !== self.location.origin) return;
+
+  // Always bypass browser HTTP cache (no-store) for HTML, JSON, JS so iPhone PWA never gets stuck
+  const isFreshAsset =
+    event.request.mode === "navigate" ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".json") ||
+    url.pathname.endsWith(".js");
+
+  event.respondWith(
+    fetch(event.request, isFreshAsset ? { cache: "no-store" } : undefined)
+      .then((res) => {
+        if (res && res.ok) {
           const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
-          return res;
-        })
-        .catch(() => caches.match(event.request))
-    );
-    return;
-  }
-  event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
+  );
 });
 
 // Native Web Push handler (works on iPhone iOS 16.4+ PWA, Android, macOS, Windows)
@@ -69,7 +88,6 @@ self.addEventListener("push", (event) => {
   );
 });
 
-// Open the dashboard when tapping the notification
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const targetUrl = (event.notification.data && event.notification.data.url) || "./index.html";

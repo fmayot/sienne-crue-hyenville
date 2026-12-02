@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M96 310 Q160 250 224 310 T352 310 T416 310 L416 400 L96 400 Z" fill="#ffffff" opacity="0.28"/>
+  <path d="M96 345 Q160 290 224 345 T352 345 T416 345 L416 420 L96 420 Z" fill="#ffffff" opacity="0.92"/>
+  <path d="M256 105 C256 105 180 202 180 252 A76 76 0 0 0 332 252 C332 202 256 105 256 105 Z" fill="#ffffff"/>
+  <text x="256" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="68" font-weight="800" fill="#0369a1">3m</text>
+</svg>

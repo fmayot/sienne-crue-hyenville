@@ -1,0 +1,9 @@
+# Environnement virtuel Python local
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Données brutes volumineuses à la racine uniquement (inutiles sur GitHub pour la prévision en direct)
+/data/
+reports/oof_predictions_*.csv

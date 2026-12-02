@@ -1,0 +1,64 @@
+name: Mise à jour Prévision Crue La Sienne
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # Exécution automatique toutes les 4 h (UTC: 05h, 09h, 13h, 17h, 21h -> 06h..22h heure de Paris)
+    - cron: "0 5,9,13,17,21 * * *"
+  workflow_dispatch: # Permet de lancer manuellement en 1 clic sur GitHub
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-sienne"
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupération du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installation Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Installation des dépendances
+        run: pip install -r requirements.txt
+
+      - name: Calcul de la prévision 7 jours + notifications iPhone si alerte
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+        run: python src/predict.py --notify
+
+      - name: Sauvegarde de la prévision et de l'état d'alerte
+        run: |
+          git config user.name "Sienne Flood Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add web/data/forecast.json web/data/forecast_bundle.js web/data/last_alert_state.json reports/latest_forecast.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: mise à jour prévision Sienne $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
+            git push
+          fi
+
+      - name: Préparation du site web (GitHub Pages)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+      - name: Publication sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

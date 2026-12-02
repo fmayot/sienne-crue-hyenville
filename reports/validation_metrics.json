@@ -1,0 +1,198 @@
+{
+  "J+1": {
+    "tier": 1,
+    "n_oof_days": 3744,
+    "blend_weights": {
+      "lgb_h": 0.518,
+      "lgb_q": 0.159,
+      "ridge": 0.323
+    },
+    "rmse_all_m": 0.1115,
+    "mae_all_m": 0.0554,
+    "r2_all": 0.961,
+    "rmse_high_ge_1_5m": 0.2421,
+    "auc_watch_2_5m": 0.9944,
+    "auc_flood_3_0m": 0.9937,
+    "recall_100_prob_threshold": 0.125,
+    "recall_100_alert_days_per_year": 6.6,
+    "scale_params": {
+      "a": 0.022302436636492683,
+      "b": 0.16847866826705776,
+      "df_t": 6.0
+    },
+    "nwp_stress_test": {
+      "nwp_rel_rain_err": 0.15,
+      "rmse_hi_reanalysis": 0.2692,
+      "rmse_hi_with_nwp_noise": 0.2765,
+      "nwp_extra_sigma_m": 0.0632
+    }
+  },
+  "J+2": {
+    "tier": 1,
+    "n_oof_days": 3743,
+    "blend_weights": {
+      "lgb_h": 0.46,
+      "lgb_q": 0.123,
+      "ridge": 0.417
+    },
+    "rmse_all_m": 0.1643,
+    "mae_all_m": 0.091,
+    "r2_all": 0.9151,
+    "rmse_high_ge_1_5m": 0.341,
+    "auc_watch_2_5m": 0.9854,
+    "auc_flood_3_0m": 0.9863,
+    "recall_100_prob_threshold": 0.04,
+    "recall_100_alert_days_per_year": 17.0,
+    "scale_params": {
+      "a": 0.037421482455614205,
+      "b": 0.2646568900773356,
+      "df_t": 6.0
+    },
+    "nwp_stress_test": {
+      "nwp_rel_rain_err": 0.25,
+      "rmse_hi_reanalysis": 0.3559,
+      "rmse_hi_with_nwp_noise": 0.3892,
+      "nwp_extra_sigma_m": 0.1575
+    }
+  },
+  "J+3": {
+    "tier": 1,
+    "n_oof_days": 3742,
+    "blend_weights": {
+      "lgb_h": 0.469,
+      "lgb_q": 0.071,
+      "ridge": 0.46
+    },
+    "rmse_all_m": 0.1883,
+    "mae_all_m": 0.1098,
+    "r2_all": 0.8887,
+    "rmse_high_ge_1_5m": 0.3598,
+    "auc_watch_2_5m": 0.983,
+    "auc_flood_3_0m": 0.9925,
+    "recall_100_prob_threshold": 0.227,
+    "recall_100_alert_days_per_year": 7.8,
+    "scale_params": {
+      "a": 0.04561984298737206,
+      "b": 0.3179502567804471,
+      "df_t": 6.0
+    },
+    "nwp_stress_test": {
+      "nwp_rel_rain_err": 0.35,
+      "rmse_hi_reanalysis": 0.3956,
+      "rmse_hi_with_nwp_noise": 0.4517,
+      "nwp_extra_sigma_m": 0.2181
+    }
+  },
+  "J+4": {
+    "tier": 1,
+    "n_oof_days": 3741,
+    "blend_weights": {
+      "lgb_h": 0.524,
+      "lgb_q": 0.081,
+      "ridge": 0.395
+    },
+    "rmse_all_m": 0.1984,
+    "mae_all_m": 0.117,
+    "r2_all": 0.8764,
+    "rmse_high_ge_1_5m": 0.3604,
+    "auc_watch_2_5m": 0.9822,
+    "auc_flood_3_0m": 0.9965,
+    "recall_100_prob_threshold": 0.299,
+    "recall_100_alert_days_per_year": 4.9,
+    "scale_params": {
+      "a": 0.048515180235803874,
+      "b": 0.3372605059639817,
+      "df_t": 6.0
+    },
+    "nwp_stress_test": {
+      "nwp_rel_rain_err": 0.45,
+      "rmse_hi_reanalysis": 0.3878,
+      "rmse_hi_with_nwp_noise": 0.5166,
+      "nwp_extra_sigma_m": 0.3412
+    }
+  },
+  "J+5": {
+    "tier": 2,
+    "n_oof_days": 3740,
+    "blend_weights": {
+      "lgb_h": 0.425,
+      "lgb_q": 0.12,
+      "ridge": 0.455
+    },
+    "rmse_all_m": 0.2122,
+    "mae_all_m": 0.1299,
+    "r2_all": 0.8585,
+    "rmse_high_ge_1_5m": 0.3626,
+    "auc_watch_2_5m": 0.9824,
+    "auc_flood_3_0m": 0.995,
+    "recall_100_prob_threshold": 0.303,
+    "recall_100_alert_days_per_year": 5.4,
+    "scale_params": {
+      "a": 0.05713926255668041,
+      "b": 0.3563559330302426,
+      "df_t": 6.0
+    },
+    "nwp_stress_test": {
+      "nwp_rel_rain_err": 0.55,
+      "rmse_hi_reanalysis": 0.3732,
+      "rmse_hi_with_nwp_noise": 0.5662,
+      "nwp_extra_sigma_m": 0.4257
+    }
+  },
+  "J+6": {
+    "tier": 2,
+    "n_oof_days": 3739,
+    "blend_weights": {
+      "lgb_h": 0.498,
+      "lgb_q": 0.081,
+      "ridge": 0.422
+    },
+    "rmse_all_m": 0.2178,
+    "mae_all_m": 0.1331,
+    "r2_all": 0.8511,
+    "rmse_high_ge_1_5m": 0.3664,
+    "auc_watch_2_5m": 0.9828,
+    "auc_flood_3_0m": 0.9911,
+    "recall_100_prob_threshold": 0.2,
+    "recall_100_alert_days_per_year": 10.7,
+    "scale_params": {
+      "a": 0.056300485698801014,
+      "b": 0.36878953469565623,
+      "df_t": 6.0
+    },
+    "nwp_stress_test": {
+      "nwp_rel_rain_err": 0.68,
+      "rmse_hi_reanalysis": 0.3967,
+      "rmse_hi_with_nwp_noise": 0.6586,
+      "nwp_extra_sigma_m": 0.5257
+    }
+  },
+  "J+7": {
+    "tier": 2,
+    "n_oof_days": 3738,
+    "blend_weights": {
+      "lgb_h": 0.494,
+      "lgb_q": 0.073,
+      "ridge": 0.433
+    },
+    "rmse_all_m": 0.2232,
+    "mae_all_m": 0.1375,
+    "r2_all": 0.8435,
+    "rmse_high_ge_1_5m": 0.3739,
+    "auc_watch_2_5m": 0.9813,
+    "auc_flood_3_0m": 0.9904,
+    "recall_100_prob_threshold": 0.214,
+    "recall_100_alert_days_per_year": 9.7,
+    "scale_params": {
+      "a": 0.0596964451651632,
+      "b": 0.37468074648668553,
+      "df_t": 6.0
+    },
+    "nwp_stress_test": {
+      "nwp_rel_rain_err": 0.8,
+      "rmse_hi_reanalysis": 0.4217,
+      "rmse_hi_with_nwp_noise": 0.7667,
+      "nwp_extra_sigma_m": 0.6403
+    }
+  }
+}

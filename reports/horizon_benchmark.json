@@ -1,0 +1,90 @@
+[
+  {
+    "horizon": 1,
+    "r2_clean": 0.958,
+    "rmse_hi_clean": 0.242,
+    "rmse_hi_nwp": 0.257,
+    "auc_clean": 0.9945,
+    "auc_nwp_exact": 0.9945,
+    "auc_nwp_pm1d": 0.9836,
+    "alert_days_yr_100pct_recall": 5.2,
+    "alert_days_yr_86pct_recall": 4.6
+  },
+  {
+    "horizon": 2,
+    "r2_clean": 0.909,
+    "rmse_hi_clean": 0.336,
+    "rmse_hi_nwp": 0.395,
+    "auc_clean": 0.9851,
+    "auc_nwp_exact": 0.9817,
+    "auc_nwp_pm1d": 0.9838,
+    "alert_days_yr_100pct_recall": 23.1,
+    "alert_days_yr_86pct_recall": 9.6
+  },
+  {
+    "horizon": 3,
+    "r2_clean": 0.881,
+    "rmse_hi_clean": 0.354,
+    "rmse_hi_nwp": 0.471,
+    "auc_clean": 0.9927,
+    "auc_nwp_exact": 0.9833,
+    "auc_nwp_pm1d": 0.9805,
+    "alert_days_yr_100pct_recall": 14.9,
+    "alert_days_yr_86pct_recall": 10.8
+  },
+  {
+    "horizon": 4,
+    "r2_clean": 0.864,
+    "rmse_hi_clean": 0.352,
+    "rmse_hi_nwp": 0.502,
+    "auc_clean": 0.9959,
+    "auc_nwp_exact": 0.9854,
+    "auc_nwp_pm1d": 0.9781,
+    "alert_days_yr_100pct_recall": 14.2,
+    "alert_days_yr_86pct_recall": 9.8
+  },
+  {
+    "horizon": 5,
+    "r2_clean": 0.846,
+    "rmse_hi_clean": 0.366,
+    "rmse_hi_nwp": 0.598,
+    "auc_clean": 0.9942,
+    "auc_nwp_exact": 0.9743,
+    "auc_nwp_pm1d": 0.9675,
+    "alert_days_yr_100pct_recall": 27.6,
+    "alert_days_yr_86pct_recall": 13.5
+  },
+  {
+    "horizon": 6,
+    "r2_clean": 0.835,
+    "rmse_hi_clean": 0.368,
+    "rmse_hi_nwp": 0.661,
+    "auc_clean": 0.9897,
+    "auc_nwp_exact": 0.9564,
+    "auc_nwp_pm1d": 0.9528,
+    "alert_days_yr_100pct_recall": 44.8,
+    "alert_days_yr_86pct_recall": 21.2
+  },
+  {
+    "horizon": 7,
+    "r2_clean": 0.829,
+    "rmse_hi_clean": 0.369,
+    "rmse_hi_nwp": 0.781,
+    "auc_clean": 0.9888,
+    "auc_nwp_exact": 0.968,
+    "auc_nwp_pm1d": 0.9619,
+    "alert_days_yr_100pct_recall": 38.1,
+    "alert_days_yr_86pct_recall": 15.7
+  },
+  {
+    "horizon": 10,
+    "r2_clean": 0.811,
+    "rmse_hi_clean": 0.391,
+    "rmse_hi_nwp": 0.915,
+    "auc_clean": 0.9853,
+    "auc_nwp_exact": 0.9521,
+    "auc_nwp_pm1d": 0.9501,
+    "alert_days_yr_100pct_recall": 45.3,
+    "alert_days_yr_86pct_recall": 36.4
+  }
+]

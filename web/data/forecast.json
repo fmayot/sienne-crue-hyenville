@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10 22:17:55",
-  "issue_date": "2026-12-10",
+  "generated_at": "2026-12-11 06:37:46",
+  "issue_date": "2026-12-11",
   "site": "La Sienne à Cérences (I711101001) -> Hyenville",
   "thresholds_m": {
     "watch": 2.5,
@@ -8,55 +8,51 @@
     "flood": 3.0
   },
   "current_state": {
-    "cerences_h_day_max_m": 0.718,
+    "cerences_h_day_max_m": 0.82,
     "cerences_latest_rt": {
       "H": {
-        "time_local": "2026-12-10 22:50",
-        "value": 0.718
+        "time_local": "2026-12-11 06:50",
+        "value": 0.82
       },
       "Q": {
-        "time_local": "2026-12-10 22:50",
-        "value": 7.78
+        "time_local": "2026-12-11 06:50",
+        "value": 9.71
       }
     },
     "sainte_cecile_latest_rt": {
       "H": {
-        "time_local": "2026-12-10 23:00",
-        "value": 0.784
+        "time_local": "2026-12-11 07:00",
+        "value": 0.727
       },
       "Q": {
-        "time_local": "2026-12-10 23:00",
-        "value": 2.41
+        "time_local": "2026-12-11 07:00",
+        "value": 2.11
       }
     },
     "airou_latest_rt": {
       "H": {
-        "time_local": "2026-12-10 23:00",
-        "value": 0.48
+        "time_local": "2026-12-11 07:00",
+        "value": 0.491
       },
       "Q": {
-        "time_local": "2026-12-10 23:00",
-        "value": 1.87
+        "time_local": "2026-12-11 07:00",
+        "value": 1.95
       }
     },
     "soulles_latest_rt": {
       "H": {
-        "time_local": "2026-12-10 22:40",
-        "value": 0.431
+        "time_local": "2026-12-11 06:40",
+        "value": 0.446
       },
       "Q": {
-        "time_local": "2026-12-10 22:40",
-        "value": 2.31
+        "time_local": "2026-12-11 06:40",
+        "value": 2.61
       }
     },
-    "rain_past_7d_mm": 8.2,
-    "soil_moisture_7_28": 0.34
+    "rain_past_7d_mm": 10.3,
+    "soil_moisture_7_28": 0.337
   },
   "recent_history": [
-    {
-      "date": "2026-11-29",
-      "h_max_m": 0.773
-    },
     {
       "date": "2026-11-30",
       "h_max_m": 0.726
@@ -99,66 +95,70 @@
     },
     {
       "date": "2026-12-10",
-      "h_max_m": 0.718
+      "h_max_m": 0.756
+    },
+    {
+      "date": "2026-12-11",
+      "h_max_m": 0.82
     }
   ],
   "forecasts": [
     {
       "horizon_days": 1,
       "tier": 1,
-      "target_date": "2026-12-11",
-      "pred_consensus_m": 0.791,
-      "pred_p10_m": 0.678,
-      "pred_p90_m": 0.873,
-      "nwp_spread_m": 0.003,
+      "target_date": "2026-12-12",
+      "pred_consensus_m": 0.813,
+      "pred_p10_m": 0.739,
+      "pred_p90_m": 0.923,
+      "nwp_spread_m": 0.027,
       "prob_watch_2_5m": 0.0,
       "prob_high_2_8m": 0.0,
       "prob_flood_3_0m": 0.0,
-      "fcst_rain_day_mm": 1.1,
-      "fcst_rain_cum_mm": 1.1,
-      "tide_coeff_est": 72.7,
-      "granville_hw_m": 11.52,
-      "pressure_min_hpa": 1017.6,
-      "wind_max_kmh": 22.9,
+      "fcst_rain_day_mm": 3.0,
+      "fcst_rain_cum_mm": 3.0,
+      "tide_coeff_est": 69.3,
+      "granville_hw_m": 11.33,
+      "pressure_min_hpa": 1019.9,
+      "wind_max_kmh": 21.2,
       "by_weather_model": {
         "meteofrance": {
-          "pred_m": 0.793,
-          "p10_m": 0.68,
-          "p90_m": 0.841,
-          "rain_day_mm": 0.5,
-          "rain_cum_mm": 0.5,
-          "p_min_hpa": 1017.6,
-          "wind_max_kmh": 22.9,
-          "wind_dir_deg": 326.0
+          "pred_m": 0.858,
+          "p10_m": 0.754,
+          "p90_m": 0.923,
+          "rain_day_mm": 6.1,
+          "rain_cum_mm": 6.1,
+          "p_min_hpa": 1019.9,
+          "wind_max_kmh": 21.2,
+          "wind_dir_deg": 228.0
         },
         "ecmwf": {
-          "pred_m": 0.793,
-          "p10_m": 0.679,
-          "p90_m": 0.873,
-          "rain_day_mm": 1.4,
-          "rain_cum_mm": 1.4,
-          "p_min_hpa": 1017.6,
-          "wind_max_kmh": 22.0,
-          "wind_dir_deg": 323.0
-        },
-        "gfs": {
-          "pred_m": 0.786,
-          "p10_m": 0.678,
-          "p90_m": 0.867,
+          "pred_m": 0.787,
+          "p10_m": 0.739,
+          "p90_m": 0.815,
           "rain_day_mm": 1.5,
           "rain_cum_mm": 1.5,
-          "p_min_hpa": 1017.6,
-          "wind_max_kmh": 25.4,
-          "wind_dir_deg": 330.0
+          "p_min_hpa": 1019.9,
+          "wind_max_kmh": 23.2,
+          "wind_dir_deg": 225.0
+        },
+        "gfs": {
+          "pred_m": 0.801,
+          "p10_m": 0.745,
+          "p90_m": 0.818,
+          "rain_day_mm": 1.5,
+          "rain_cum_mm": 1.5,
+          "p_min_hpa": 1019.9,
+          "wind_max_kmh": 24.1,
+          "wind_dir_deg": 209.0
         }
       },
       "ecmwf_ensemble": {
         "n_members": 51,
-        "mean_m": 0.792,
-        "p10_m": 0.783,
-        "p50_m": 0.791,
-        "p90_m": 0.809,
-        "max_m": 0.815,
+        "mean_m": 0.818,
+        "p10_m": 0.786,
+        "p50_m": 0.807,
+        "p90_m": 0.844,
+        "max_m": 1.002,
         "n_ge_2_5m": 0,
         "n_ge_2_8m": 0,
         "n_ge_3_0m": 0,
@@ -177,59 +177,59 @@
     {
       "horizon_days": 2,
       "tier": 1,
-      "target_date": "2026-12-12",
-      "pred_consensus_m": 0.777,
-      "pred_p10_m": 0.618,
-      "pred_p90_m": 0.84,
-      "nwp_spread_m": 0.017,
-      "prob_watch_2_5m": 0.0,
+      "target_date": "2026-12-13",
+      "pred_consensus_m": 0.853,
+      "pred_p10_m": 0.715,
+      "pred_p90_m": 0.99,
+      "nwp_spread_m": 0.044,
+      "prob_watch_2_5m": 0.0001,
       "prob_high_2_8m": 0.0,
       "prob_flood_3_0m": 0.0,
-      "fcst_rain_day_mm": 2.6,
-      "fcst_rain_cum_mm": 3.7,
-      "tide_coeff_est": 69.3,
-      "granville_hw_m": 11.33,
-      "pressure_min_hpa": 1019.9,
-      "wind_max_kmh": 24.9,
+      "fcst_rain_day_mm": 3.1,
+      "fcst_rain_cum_mm": 6.1,
+      "tide_coeff_est": 65.3,
+      "granville_hw_m": 11.11,
+      "pressure_min_hpa": 1019.3,
+      "wind_max_kmh": 27.2,
       "by_weather_model": {
         "meteofrance": {
-          "pred_m": 0.775,
-          "p10_m": 0.618,
-          "p90_m": 0.775,
-          "rain_day_mm": 2.6,
-          "rain_cum_mm": 3.1,
-          "p_min_hpa": 1019.9,
-          "wind_max_kmh": 24.9,
-          "wind_dir_deg": 206.0
+          "pred_m": 0.928,
+          "p10_m": 0.751,
+          "p90_m": 0.99,
+          "rain_day_mm": 2.5,
+          "rain_cum_mm": 8.5,
+          "p_min_hpa": 1019.3,
+          "wind_max_kmh": 27.2,
+          "wind_dir_deg": 277.0
         },
         "ecmwf": {
-          "pred_m": 0.805,
-          "p10_m": 0.632,
-          "p90_m": 0.84,
-          "rain_day_mm": 5.1,
-          "rain_cum_mm": 6.5,
-          "p_min_hpa": 1019.9,
-          "wind_max_kmh": 23.0,
-          "wind_dir_deg": 217.0
+          "pred_m": 0.816,
+          "p10_m": 0.715,
+          "p90_m": 0.878,
+          "rain_day_mm": 3.6,
+          "rain_cum_mm": 5.1,
+          "p_min_hpa": 1019.3,
+          "wind_max_kmh": 25.5,
+          "wind_dir_deg": 271.0
         },
         "gfs": {
-          "pred_m": 0.766,
-          "p10_m": 0.618,
-          "p90_m": 0.796,
-          "rain_day_mm": 0.0,
-          "rain_cum_mm": 1.5,
-          "p_min_hpa": 1019.9,
-          "wind_max_kmh": 21.5,
-          "wind_dir_deg": 171.0
+          "pred_m": 0.835,
+          "p10_m": 0.719,
+          "p90_m": 0.907,
+          "rain_day_mm": 3.1,
+          "rain_cum_mm": 4.6,
+          "p_min_hpa": 1019.3,
+          "wind_max_kmh": 32.6,
+          "wind_dir_deg": 278.0
         }
       },
       "ecmwf_ensemble": {
         "n_members": 51,
-        "mean_m": 0.771,
-        "p10_m": 0.737,
-        "p50_m": 0.763,
-        "p90_m": 0.837,
-        "max_m": 0.903,
+        "mean_m": 0.85,
+        "p10_m": 0.793,
+        "p50_m": 0.833,
+        "p90_m": 0.915,
+        "max_m": 1.114,
         "n_ge_2_5m": 0,
         "n_ge_2_8m": 0,
         "n_ge_3_0m": 0,
@@ -248,59 +248,59 @@
     {
       "horizon_days": 3,
       "tier": 1,
-      "target_date": "2026-12-13",
-      "pred_consensus_m": 0.816,
-      "pred_p10_m": 0.602,
-      "pred_p90_m": 1.004,
-      "nwp_spread_m": 0.051,
-      "prob_watch_2_5m": 0.0002,
+      "target_date": "2026-12-14",
+      "pred_consensus_m": 0.831,
+      "pred_p10_m": 0.691,
+      "pred_p90_m": 0.915,
+      "nwp_spread_m": 0.03,
+      "prob_watch_2_5m": 0.0003,
       "prob_high_2_8m": 0.0001,
       "prob_flood_3_0m": 0.0001,
-      "fcst_rain_day_mm": 4.1,
-      "fcst_rain_cum_mm": 7.8,
-      "tide_coeff_est": 65.3,
-      "granville_hw_m": 11.11,
-      "pressure_min_hpa": 1018.9,
-      "wind_max_kmh": 31.3,
+      "fcst_rain_day_mm": 0.1,
+      "fcst_rain_cum_mm": 6.2,
+      "tide_coeff_est": 61.0,
+      "granville_hw_m": 10.87,
+      "pressure_min_hpa": 1022.4,
+      "wind_max_kmh": 22.1,
       "by_weather_model": {
         "meteofrance": {
-          "pred_m": 0.804,
-          "p10_m": 0.617,
-          "p90_m": 0.863,
-          "rain_day_mm": 3.4,
-          "rain_cum_mm": 6.5,
-          "p_min_hpa": 1018.9,
-          "wind_max_kmh": 31.3,
-          "wind_dir_deg": 264.0
+          "pred_m": 0.877,
+          "p10_m": 0.72,
+          "p90_m": 0.915,
+          "rain_day_mm": 0.0,
+          "rain_cum_mm": 8.5,
+          "p_min_hpa": 1022.4,
+          "wind_max_kmh": 22.1,
+          "wind_dir_deg": 226.0
         },
         "ecmwf": {
-          "pred_m": 0.9,
-          "p10_m": 0.679,
-          "p90_m": 1.004,
-          "rain_day_mm": 6.1,
-          "rain_cum_mm": 12.6,
-          "p_min_hpa": 1018.9,
-          "wind_max_kmh": 26.2,
-          "wind_dir_deg": 275.0
+          "pred_m": 0.801,
+          "p10_m": 0.691,
+          "p90_m": 0.887,
+          "rain_day_mm": 0.3,
+          "rain_cum_mm": 5.4,
+          "p_min_hpa": 1022.4,
+          "wind_max_kmh": 21.4,
+          "wind_dir_deg": 216.0
         },
         "gfs": {
-          "pred_m": 0.761,
-          "p10_m": 0.602,
-          "p90_m": 0.761,
-          "rain_day_mm": 2.8,
-          "rain_cum_mm": 4.3,
-          "p_min_hpa": 1018.9,
-          "wind_max_kmh": 30.5,
-          "wind_dir_deg": 284.0
+          "pred_m": 0.84,
+          "p10_m": 0.692,
+          "p90_m": 0.89,
+          "rain_day_mm": 0.0,
+          "rain_cum_mm": 4.6,
+          "p_min_hpa": 1022.4,
+          "wind_max_kmh": 19.1,
+          "wind_dir_deg": 238.0
         }
       },
       "ecmwf_ensemble": {
         "n_members": 51,
-        "mean_m": 0.802,
-        "p10_m": 0.732,
-        "p50_m": 0.799,
-        "p90_m": 0.899,
-        "max_m": 1.012,
+        "mean_m": 0.826,
+        "p10_m": 0.787,
+        "p50_m": 0.808,
+        "p90_m": 0.877,
+        "max_m": 1.037,
         "n_ge_2_5m": 0,
         "n_ge_2_8m": 0,
         "n_ge_3_0m": 0,
@@ -319,49 +319,49 @@
     {
       "horizon_days": 4,
       "tier": 1,
-      "target_date": "2026-12-14",
-      "pred_consensus_m": 0.792,
-      "pred_p10_m": 0.604,
-      "pred_p90_m": 0.869,
-      "nwp_spread_m": 0.044,
-      "prob_watch_2_5m": 0.0016,
-      "prob_high_2_8m": 0.0007,
+      "target_date": "2026-12-15",
+      "pred_consensus_m": 0.756,
+      "pred_p10_m": 0.677,
+      "pred_p90_m": 0.859,
+      "nwp_spread_m": 0.01,
+      "prob_watch_2_5m": 0.0013,
+      "prob_high_2_8m": 0.0006,
       "prob_flood_3_0m": 0.0004,
-      "fcst_rain_day_mm": 0.1,
-      "fcst_rain_cum_mm": 8.6,
-      "tide_coeff_est": 61.0,
-      "granville_hw_m": 10.87,
-      "pressure_min_hpa": 1022.8,
-      "wind_max_kmh": 22.9,
+      "fcst_rain_day_mm": 0.2,
+      "fcst_rain_cum_mm": 5.2,
+      "tide_coeff_est": 56.4,
+      "granville_hw_m": 10.61,
+      "pressure_min_hpa": 1024.6,
+      "wind_max_kmh": 22.6,
       "by_weather_model": {
         "ecmwf": {
-          "pred_m": 0.852,
-          "p10_m": 0.68,
-          "p90_m": 0.869,
-          "rain_day_mm": 0.3,
-          "rain_cum_mm": 12.9,
-          "p_min_hpa": 1022.8,
-          "wind_max_kmh": 22.9,
-          "wind_dir_deg": 235.0
+          "pred_m": 0.744,
+          "p10_m": 0.677,
+          "p90_m": 0.859,
+          "rain_day_mm": 0.4,
+          "rain_cum_mm": 5.8,
+          "p_min_hpa": 1024.6,
+          "wind_max_kmh": 22.6,
+          "wind_dir_deg": 206.0
         },
         "gfs": {
-          "pred_m": 0.751,
-          "p10_m": 0.604,
-          "p90_m": 0.771,
+          "pred_m": 0.768,
+          "p10_m": 0.678,
+          "p90_m": 0.835,
           "rain_day_mm": 0.0,
-          "rain_cum_mm": 4.3,
-          "p_min_hpa": 1022.8,
-          "wind_max_kmh": 22.1,
-          "wind_dir_deg": 235.0
+          "rain_cum_mm": 4.6,
+          "p_min_hpa": 1024.6,
+          "wind_max_kmh": 15.6,
+          "wind_dir_deg": 198.0
         }
       },
       "ecmwf_ensemble": {
         "n_members": 51,
-        "mean_m": 0.779,
-        "p10_m": 0.723,
-        "p50_m": 0.772,
-        "p90_m": 0.836,
-        "max_m": 0.989,
+        "mean_m": 0.766,
+        "p10_m": 0.726,
+        "p50_m": 0.755,
+        "p90_m": 0.801,
+        "max_m": 0.976,
         "n_ge_2_5m": 0,
         "n_ge_2_8m": 0,
         "n_ge_3_0m": 0,
@@ -380,110 +380,49 @@
     {
       "horizon_days": 5,
       "tier": 2,
-      "target_date": "2026-12-15",
-      "pred_consensus_m": 0.731,
-      "pred_p10_m": 0.606,
-      "pred_p90_m": 0.845,
-      "nwp_spread_m": 0.033,
-      "prob_watch_2_5m": 0.0034,
-      "prob_high_2_8m": 0.0016,
-      "prob_flood_3_0m": 0.001,
-      "fcst_rain_day_mm": 0.2,
-      "fcst_rain_cum_mm": 8.8,
-      "tide_coeff_est": 56.4,
-      "granville_hw_m": 10.61,
-      "pressure_min_hpa": 1025.7,
-      "wind_max_kmh": 22.1,
-      "by_weather_model": {
-        "ecmwf": {
-          "pred_m": 0.777,
-          "p10_m": 0.66,
-          "p90_m": 0.845,
-          "rain_day_mm": 0.5,
-          "rain_cum_mm": 13.4,
-          "p_min_hpa": 1025.7,
-          "wind_max_kmh": 22.1,
-          "wind_dir_deg": 203.0
-        },
-        "gfs": {
-          "pred_m": 0.702,
-          "p10_m": 0.606,
-          "p90_m": 0.704,
-          "rain_day_mm": 0.0,
-          "rain_cum_mm": 4.3,
-          "p_min_hpa": 1025.7,
-          "wind_max_kmh": 16.3,
-          "wind_dir_deg": 193.0
-        }
-      },
-      "ecmwf_ensemble": {
-        "n_members": 51,
-        "mean_m": 0.718,
-        "p10_m": 0.672,
-        "p50_m": 0.713,
-        "p90_m": 0.769,
-        "max_m": 0.835,
-        "n_ge_2_5m": 0,
-        "n_ge_2_8m": 0,
-        "n_ge_3_0m": 0,
-        "pct_ge_3_0m": 0.0
-      },
-      "hyenville_risk": {
-        "alert_code": "GREEN",
-        "alert_label": "VERT — SITUATION NORMALE",
-        "estuary_braking_score": 0,
-        "baro_surge_cm": 0.0,
-        "estuary_notes": [
-          "Écoulement estuarien libre (pas de bouchon marée/surcote)"
-        ]
-      }
-    },
-    {
-      "horizon_days": 6,
-      "tier": 2,
       "target_date": "2026-12-16",
-      "pred_consensus_m": 0.772,
-      "pred_p10_m": 0.66,
-      "pred_p90_m": 0.885,
-      "nwp_spread_m": 0.029,
-      "prob_watch_2_5m": 0.0092,
-      "prob_high_2_8m": 0.0047,
-      "prob_flood_3_0m": 0.003,
-      "fcst_rain_day_mm": 5.5,
-      "fcst_rain_cum_mm": 14.3,
+      "pred_consensus_m": 0.765,
+      "pred_p10_m": 0.658,
+      "pred_p90_m": 0.914,
+      "nwp_spread_m": 0.018,
+      "prob_watch_2_5m": 0.0038,
+      "prob_high_2_8m": 0.0018,
+      "prob_flood_3_0m": 0.0011,
+      "fcst_rain_day_mm": 0.1,
+      "fcst_rain_cum_mm": 5.2,
       "tide_coeff_est": 52.1,
       "granville_hw_m": 10.37,
       "pressure_min_hpa": 1011.0,
-      "wind_max_kmh": 33.6,
+      "wind_max_kmh": 27.0,
       "by_weather_model": {
         "ecmwf": {
-          "pred_m": 0.8,
-          "p10_m": 0.669,
-          "p90_m": 0.879,
-          "rain_day_mm": 2.4,
-          "rain_cum_mm": 15.8,
+          "pred_m": 0.74,
+          "p10_m": 0.664,
+          "p90_m": 0.818,
+          "rain_day_mm": 0.1,
+          "rain_cum_mm": 5.9,
           "p_min_hpa": 1011.0,
-          "wind_max_kmh": 33.6,
-          "wind_dir_deg": 195.0
+          "wind_max_kmh": 27.0,
+          "wind_dir_deg": 182.0
         },
         "gfs": {
-          "pred_m": 0.784,
-          "p10_m": 0.66,
-          "p90_m": 0.866,
-          "rain_day_mm": 8.5,
-          "rain_cum_mm": 12.8,
+          "pred_m": 0.773,
+          "p10_m": 0.658,
+          "p90_m": 0.806,
+          "rain_day_mm": 0.0,
+          "rain_cum_mm": 4.6,
           "p_min_hpa": 1011.0,
-          "wind_max_kmh": 33.9,
-          "wind_dir_deg": 183.0
+          "wind_max_kmh": 18.0,
+          "wind_dir_deg": 170.0
         }
       },
       "ecmwf_ensemble": {
         "n_members": 51,
-        "mean_m": 0.767,
-        "p10_m": 0.683,
-        "p50_m": 0.733,
-        "p90_m": 0.885,
-        "max_m": 0.973,
+        "mean_m": 0.798,
+        "p10_m": 0.731,
+        "p50_m": 0.781,
+        "p90_m": 0.914,
+        "max_m": 1.01,
         "n_ge_2_5m": 0,
         "n_ge_2_8m": 0,
         "n_ge_3_0m": 0,
@@ -500,51 +439,51 @@
       }
     },
     {
-      "horizon_days": 7,
+      "horizon_days": 6,
       "tier": 2,
       "target_date": "2026-12-17",
-      "pred_consensus_m": 0.926,
-      "pred_p10_m": 0.683,
-      "pred_p90_m": 1.136,
-      "nwp_spread_m": 0.095,
-      "prob_watch_2_5m": 0.0276,
-      "prob_high_2_8m": 0.015,
-      "prob_flood_3_0m": 0.0102,
-      "fcst_rain_day_mm": 4.3,
-      "fcst_rain_cum_mm": 18.6,
+      "pred_consensus_m": 0.821,
+      "pred_p10_m": 0.659,
+      "pred_p90_m": 1.13,
+      "nwp_spread_m": 0.065,
+      "prob_watch_2_5m": 0.0106,
+      "prob_high_2_8m": 0.0053,
+      "prob_flood_3_0m": 0.0035,
+      "fcst_rain_day_mm": 1.1,
+      "fcst_rain_cum_mm": 6.3,
       "tide_coeff_est": 48.8,
       "granville_hw_m": 10.18,
       "pressure_min_hpa": 1007.4,
       "wind_max_kmh": 40.6,
       "by_weather_model": {
         "ecmwf": {
-          "pred_m": 0.816,
-          "p10_m": 0.683,
-          "p90_m": 0.842,
+          "pred_m": 0.769,
+          "p10_m": 0.682,
+          "p90_m": 0.806,
           "rain_day_mm": 2.1,
-          "rain_cum_mm": 17.9,
+          "rain_cum_mm": 8.0,
           "p_min_hpa": 1007.4,
           "wind_max_kmh": 40.6,
           "wind_dir_deg": 231.0
         },
         "gfs": {
-          "pred_m": 1.047,
-          "p10_m": 0.704,
-          "p90_m": 1.136,
-          "rain_day_mm": 6.6,
-          "rain_cum_mm": 19.4,
+          "pred_m": 0.781,
+          "p10_m": 0.659,
+          "p90_m": 0.815,
+          "rain_day_mm": 0.0,
+          "rain_cum_mm": 4.6,
           "p_min_hpa": 1007.4,
-          "wind_max_kmh": 14.0,
-          "wind_dir_deg": 108.0
+          "wind_max_kmh": 26.3,
+          "wind_dir_deg": 184.0
         }
       },
       "ecmwf_ensemble": {
         "n_members": 51,
-        "mean_m": 0.952,
-        "p10_m": 0.751,
-        "p50_m": 0.915,
-        "p90_m": 1.133,
-        "max_m": 1.482,
+        "mean_m": 0.938,
+        "p10_m": 0.758,
+        "p50_m": 0.912,
+        "p90_m": 1.13,
+        "max_m": 1.56,
         "n_ge_2_5m": 0,
         "n_ge_2_8m": 0,
         "n_ge_3_0m": 0,
@@ -555,6 +494,67 @@
         "alert_label": "VERT — SITUATION NORMALE",
         "estuary_braking_score": 0,
         "baro_surge_cm": 5.6,
+        "estuary_notes": [
+          "Écoulement estuarien libre (pas de bouchon marée/surcote)"
+        ]
+      }
+    },
+    {
+      "horizon_days": 7,
+      "tier": 2,
+      "target_date": "2026-12-18",
+      "pred_consensus_m": 0.98,
+      "pred_p10_m": 0.648,
+      "pred_p90_m": 1.466,
+      "nwp_spread_m": 0.151,
+      "prob_watch_2_5m": 0.0315,
+      "prob_high_2_8m": 0.0172,
+      "prob_flood_3_0m": 0.0116,
+      "fcst_rain_day_mm": 10.8,
+      "fcst_rain_cum_mm": 17.1,
+      "tide_coeff_est": 48.2,
+      "granville_hw_m": 10.15,
+      "pressure_min_hpa": 996.8,
+      "wind_max_kmh": 48.3,
+      "by_weather_model": {
+        "ecmwf": {
+          "pred_m": 1.106,
+          "p10_m": 0.832,
+          "p90_m": 1.466,
+          "rain_day_mm": 19.9,
+          "rain_cum_mm": 27.9,
+          "p_min_hpa": 996.8,
+          "wind_max_kmh": 48.3,
+          "wind_dir_deg": 242.0
+        },
+        "gfs": {
+          "pred_m": 0.768,
+          "p10_m": 0.648,
+          "p90_m": 0.768,
+          "rain_day_mm": 1.6,
+          "rain_cum_mm": 6.2,
+          "p_min_hpa": 996.8,
+          "wind_max_kmh": 19.5,
+          "wind_dir_deg": 280.0
+        }
+      },
+      "ecmwf_ensemble": {
+        "n_members": 51,
+        "mean_m": 1.103,
+        "p10_m": 0.784,
+        "p50_m": 1.065,
+        "p90_m": 1.413,
+        "max_m": 1.844,
+        "n_ge_2_5m": 0,
+        "n_ge_2_8m": 0,
+        "n_ge_3_0m": 0,
+        "pct_ge_3_0m": 0.0
+      },
+      "hyenville_risk": {
+        "alert_code": "GREEN",
+        "alert_label": "VERT — SITUATION NORMALE",
+        "estuary_braking_score": 0,
+        "baro_surge_cm": 16.2,
         "estuary_notes": [
           "Écoulement estuarien libre (pas de bouchon marée/surcote)"
         ]

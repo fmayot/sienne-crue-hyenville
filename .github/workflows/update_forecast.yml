@@ -4,8 +4,8 @@ on:
   push:
     branches: ["main"]
   schedule:
-    # Exécution automatique toutes les 4 h (UTC: 05h, 09h, 13h, 17h, 21h -> 06h..22h heure de Paris)
-    - cron: "0 5,9,13,17,21 * * *"
+    # Minute :23 (hors pic mondial :00) toutes les 4 h -> ~06h23, 10h23, 14h23, 18h23, 22h23 heure de Paris
+    - cron: "23 5,9,13,17,21 * * *"
   workflow_dispatch: # Permet de lancer manuellement en 1 clic sur GitHub
     inputs:
       test_notification:
@@ -18,6 +18,8 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
+  actions: read
 
 concurrency:
   group: "pages-sienne"
@@ -67,6 +69,62 @@ jobs:
           git add web/data/forecast.json web/data/forecast_bundle.js web/data/last_alert_state.json reports/latest_forecast.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: mise à jour prévision Sienne $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Préparation du site web (GitHub Pages)
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: web
+
+  # Auto-guérison : en cas d'échec (ex. HTTP 429 Open-Meteo sur IP partagée ou 500 Hub'Eau),
+  # relance automatiquement sur un nouveau runner GitHub (nouvelle IP publique) après 45 s.
+  build_retry:
+    needs: build
+    if: failure() && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pause avant nouvelle tentative (nouvelle IP runner)
+        run: sleep 45
+
+      - name: Récupération du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installation Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Installation des dépendances
+        run: pip install -r requirements.txt
+
+      - name: Nouvelle tentative calcul 7 jours + notifications
+        env:
+          PUSH_WORKER_URL: ${{ secrets.PUSH_WORKER_URL }}
+          PUSH_API_SECRET: ${{ secrets.PUSH_API_SECRET }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+        run: |
+          if [ "${{ inputs.test_notification }}" = "true" ]; then
+            python src/predict.py --force-notify
+          else
+            python src/predict.py --notify
+          fi
+
+      - name: Sauvegarde de la prévision et de l'état d'alerte
+        run: |
+          git config user.name "Sienne Flood Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add web/data/forecast.json web/data/forecast_bundle.js web/data/last_alert_state.json reports/latest_forecast.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: mise à jour prévision Sienne (retry) $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
+            git pull --rebase
             git push
           fi
 
@@ -76,7 +134,8 @@ jobs:
           path: web
 
   deploy:
-    needs: build
+    needs: [build, build_retry]
+    if: always() && (needs.build.result == 'success' || needs.build_retry.result == 'success')
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -85,3 +144,58 @@ jobs:
       - name: Publication sur GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Fermeture automatique d'une éventuelle issue Auto-Debug résolue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OPEN_ISSUES=$(gh issue list --repo "${{ github.repository }}" --label "auto-debug" --state open --json number --jq '.[].number')
+          for NUM in $OPEN_ISSUES; do
+            gh issue comment "$NUM" --repo "${{ github.repository }}" --body "✅ Résolu automatiquement : le run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} s'est terminé avec succès."
+            gh issue close "$NUM" --repo "${{ github.repository }}"
+          done
+
+  # Auto-diagnostic : ne se déclenche QUE si les 2 tentatives (build + build_retry) ont échoué.
+  # Teste en direct Hub'Eau, Open-Meteo et Cloudflare, extrait la trace d'erreur et ouvre/met à jour une issue GitHub.
+  auto_diagnose:
+    needs: [build, build_retry]
+    if: always() && needs.build.result == 'failure' && (needs.build_retry.result == 'failure' || needs.build_retry.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupération du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installation Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installation requests
+        run: pip install requests
+
+      - name: Collecte des logs d'échec et diagnostic automatique
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUSH_WORKER_URL: ${{ secrets.PUSH_WORKER_URL }}
+        run: |
+          gh run view "${{ github.run_id }}" --repo "${{ github.repository }}" --log-failed > /tmp/failed_run.log 2>&1 || true
+          python src/diagnose_failure.py \
+            --log-file /tmp/failed_run.log \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --out /tmp/diagnostic_report.md
+
+      - name: Création ou mise à jour de l'issue GitHub [Auto-Debug]
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CODE=$(cat /tmp/diagnostic_report.code)
+          gh label create "auto-debug" --repo "${{ github.repository }}" --color "d73a4a" --description "Diagnostic automatique d'échec de la routine" --force || true
+          EXISTING=$(gh issue list --repo "${{ github.repository }}" --label "auto-debug" --state open --json number --jq '.[0].number')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "${{ github.repository }}" --body-file /tmp/diagnostic_report.md
+          else
+            gh issue create --repo "${{ github.repository }}" \
+              --title "[Auto-Debug] Échec prévision La Sienne — $CODE" \
+              --label "auto-debug" \
+              --body-file /tmp/diagnostic_report.md
+          fi

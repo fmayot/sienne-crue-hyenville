@@ -26,6 +26,7 @@ import argparse
 import json
 import os
 import sys
+import time
 import warnings
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -126,18 +127,22 @@ def fetch_live_hydro(lookback_days: int = 75) -> tuple[pd.DataFrame, dict]:
         code = meta["code"]
         dfs = []
         for g, col_suffix in [("HIXnJ", "h_max_mm"), ("QmnJ", "q_mean_ls"), ("QIXnJ", "q_max_ls")]:
-            r = get_with_retry(
-                f"{HUBEAU_BASE}/obs_elab",
-                params={
-                    "code_entite": code,
-                    "grandeur_hydro_elab": g,
-                    "date_debut_obs_elab": start_str,
-                    "fields": "date_obs_elab,resultat_obs_elab",
-                    "size": 1000,
-                },
-                timeout=45,
-            )
-            rows = r.json().get("data", [])
+            rows = []
+            try:
+                r = get_with_retry(
+                    f"{HUBEAU_BASE}/obs_elab",
+                    params={
+                        "code_entite": code,
+                        "grandeur_hydro_elab": g,
+                        "date_debut_obs_elab": start_str,
+                        "fields": "date_obs_elab,resultat_obs_elab",
+                        "size": 1000,
+                    },
+                    timeout=45,
+                )
+                rows = r.json().get("data", [])
+            except Exception as exc:
+                print(f"Warning: Hub'Eau obs_elab failed for {key}/{g}: {exc}", file=sys.stderr)
             if rows:
                 d = pd.DataFrame(rows)
                 d["date"] = pd.to_datetime(d["date_obs_elab"]).dt.normalize()
@@ -203,8 +208,12 @@ def fetch_live_hydro(lookback_days: int = 75) -> tuple[pd.DataFrame, dict]:
     return merged.sort_values("date").reset_index(drop=True), latest_rt
 
 
-def fetch_soil_and_pressure(past_days: int = 65, forecast_days: int = 9) -> pd.DataFrame:
-    """Fetch shared soil moisture + sea-level pressure at basin center once."""
+def fetch_soil_and_pressure(past_days: int = 5, forecast_days: int = 9) -> pd.DataFrame:
+    """
+    Fetch shared soil moisture + sea-level pressure at basin center once.
+    Uses past_days=5 (features only use t0, diff3, and future MSLP), cutting Open-Meteo
+    hourly API weight by ~6x, with graceful fallback to last cached soil moisture if 429 occurs.
+    """
     params_sp = {
         "latitude": 48.86,
         "longitude": -1.28,
@@ -213,20 +222,45 @@ def fetch_soil_and_pressure(past_days: int = 65, forecast_days: int = 9) -> pd.D
         "hourly": "pressure_msl,soil_moisture_3_to_9cm,soil_moisture_9_to_27cm,soil_moisture_27_to_81cm",
         "timezone": "Europe/Paris",
     }
-    r_sp = get_with_retry(OPEN_METEO_FORECAST, params=params_sp, timeout=45)
-    h = pd.DataFrame(r_sp.json()["hourly"])
-    h["date"] = pd.to_datetime(h["time"]).dt.normalize()
-    return h.groupby("date").agg(
-        soil_m_0_7=("soil_moisture_3_to_9cm", "mean"),
-        soil_m_7_28=("soil_moisture_9_to_27cm", "mean"),
-        soil_m_28_100=("soil_moisture_27_to_81cm", "mean"),
-        pressure_msl_mean=("pressure_msl", "mean"),
-        pressure_msl_min=("pressure_msl", "min"),
-    ).reset_index()
+    try:
+        r_sp = get_with_retry(OPEN_METEO_FORECAST, params=params_sp, timeout=45)
+        h = pd.DataFrame(r_sp.json()["hourly"])
+        h["date"] = pd.to_datetime(h["time"]).dt.normalize()
+        return h.groupby("date").agg(
+            soil_m_0_7=("soil_moisture_3_to_9cm", "mean"),
+            soil_m_7_28=("soil_moisture_9_to_27cm", "mean"),
+            soil_m_28_100=("soil_moisture_27_to_81cm", "mean"),
+            pressure_msl_mean=("pressure_msl", "mean"),
+            pressure_msl_min=("pressure_msl", "min"),
+        ).reset_index()
+    except Exception as exc:
+        print(f"Warning: soil/pressure fetch failed ({exc}); using cached/fallback values.", file=sys.stderr)
+        last_sm = 0.37
+        prev_json = REPORTS_DIR / "latest_forecast.json"
+        if prev_json.exists():
+            try:
+                prev = json.loads(prev_json.read_text(encoding="utf-8"))
+                sm = prev.get("current_state", {}).get("soil_moisture_7_28")
+                if sm is not None and np.isfinite(float(sm)):
+                    last_sm = float(sm)
+            except Exception:
+                pass
+        dates = pd.date_range(date.today() - timedelta(days=past_days), date.today() + timedelta(days=forecast_days), freq="D")
+        return pd.DataFrame({
+            "date": dates,
+            "soil_m_0_7": last_sm,
+            "soil_m_7_28": last_sm,
+            "soil_m_28_100": last_sm,
+            "pressure_msl_mean": 1013.0,
+            "pressure_msl_min": 1013.0,
+        })
 
 
 def fetch_live_weather_for_model(api_model: str, sp_df: pd.DataFrame, past_days: int = 65, forecast_days: int = 9) -> pd.DataFrame:
-    """Fetch past + forecast daily weather for all 4 watershed points under one NWP model."""
+    """
+    Fetch past + forecast daily weather for ALL 4 watershed points in a SINGLE batched
+    multi-coordinate Open-Meteo request (4x fewer HTTP calls -> avoids shared-IP 429).
+    """
     daily_vars = [
         "precipitation_sum",
         "rain_sum",
@@ -239,19 +273,23 @@ def fetch_live_weather_for_model(api_model: str, sp_df: pd.DataFrame, past_days:
         "wind_speed_10m_max",
         "wind_direction_10m_dominant",
     ]
+    keys = list(WEATHER_POINTS.keys())
+    params = {
+        "latitude": ",".join(str(WEATHER_POINTS[k]["lat"]) for k in keys),
+        "longitude": ",".join(str(WEATHER_POINTS[k]["lon"]) for k in keys),
+        "past_days": past_days,
+        "forecast_days": forecast_days,
+        "daily": ",".join(daily_vars),
+        "models": api_model,
+        "timezone": "Europe/Paris",
+    }
+    r = get_with_retry(OPEN_METEO_FORECAST, params=params, timeout=45)
+    payload = r.json()
+    items = payload if isinstance(payload, list) else [payload]
+
     merged = None
-    for key, meta in WEATHER_POINTS.items():
-        params = {
-            "latitude": meta["lat"],
-            "longitude": meta["lon"],
-            "past_days": past_days,
-            "forecast_days": forecast_days,
-            "daily": ",".join(daily_vars),
-            "models": api_model,
-            "timezone": "Europe/Paris",
-        }
-        r = get_with_retry(OPEN_METEO_FORECAST, params=params, timeout=45)
-        d = pd.DataFrame(r.json()["daily"])
+    for key, item in zip(keys, items):
+        d = pd.DataFrame(item["daily"])
         d["date"] = pd.to_datetime(d["time"]).dt.normalize()
         d = d.drop(columns=["time"])
         d = d.rename(columns={c: f"wx_{key}_{c}" for c in d.columns if c != "date"})
@@ -682,10 +720,12 @@ def run_forecast(as_json: bool = False, notify: bool = False, force_notify: bool
     h0 = float(current_row["cerences_h_max_m"])
     soulles_h0 = float(current_row["soulles_h_max_m"]) if pd.notna(current_row.get("soulles_h_max_m")) else np.nan
 
-    # Fetch shared soil/MSLP once, then 3 deterministic weather models + 51-member ECMWF Ensemble
-    sp_df = fetch_soil_and_pressure(past_days=65, forecast_days=9)
+    # Fetch shared soil/MSLP once (past_days=5 only!), then 3 batched deterministic models + ECMWF Ensemble
+    sp_df = fetch_soil_and_pressure(past_days=5, forecast_days=9)
     wx_by_model = {}
-    for m_key, m_info in WX_MODELS.items():
+    for idx_m, (m_key, m_info) in enumerate(WX_MODELS.items()):
+        if idx_m > 0:
+            time.sleep(1.5)
         try:
             wx_by_model[m_key] = fetch_live_weather_for_model(m_info["api_model"], sp_df, past_days=65, forecast_days=9)
         except Exception as exc:
